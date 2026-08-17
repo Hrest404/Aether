@@ -1,0 +1,1753 @@
+html_content = '''<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER — Премиальная ИИ-платформа обучения</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-dark: #090A0F;
+      --surface: rgba(18, 20, 29, 0.75);
+      --surface-hover: rgba(28, 31, 45, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.3);
+      
+      --accent-indigo: #6366F1;
+      --accent-purple: #A855F7;
+      --accent-cyan: #06B6D4;
+      
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      
+      --font-heading: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 100px;
+      
+      --blur: blur(16px);
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ==========================================================================
+       UTILITY CLASSES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px auto;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--text-main) 0%, var(--accent-indigo) 50%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text-accent {
+      background: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-purple) 50%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-radius: var(--radius-lg);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Background Glow Effects */
+    .glow-spot {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .glow-1 {
+      width: 600px;
+      height: 600px;
+      background: rgba(99, 102, 241, 0.12);
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .glow-2 {
+      width: 500px;
+      height: 500px;
+      background: rgba(168, 85, 247, 0.1);
+      top: 600px;
+      right: -100px;
+    }
+
+    .glow-3 {
+      width: 500px;
+      height: 500px;
+      background: rgba(6, 182, 212, 0.1);
+      top: 1800px;
+      left: -100px;
+    }
+
+    /* ==========================================================================
+       HEADER / NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      padding: 12px 0;
+      background: rgba(9, 10, 15, 0.85);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid var(--accent-indigo);
+      border-radius: var(--radius-pill);
+      color: var(--accent-indigo);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-main);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    /* Mobile Overlay Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      background: rgba(9, 10, 15, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu .nav-link {
+      font-size: 1.5rem;
+      font-family: var(--font-heading);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: 180px;
+      padding-bottom: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      backdrop-filter: var(--blur);
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 540px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Visual Card (3D Showcase) */
+    .hero-visual {
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .hero-main-card {
+      padding: 32px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(18, 20, 29, 0.8) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header-ui {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .user-info h4 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .user-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent-cyan);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .ai-prompt-box {
+      background: rgba(9, 10, 15, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .ai-prompt-title {
+      font-size: 0.75rem;
+      color: var(--accent-indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .ai-prompt-text {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .skill-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+      border-radius: 3px;
+    }
+
+    /* Floating Micro-Cards */
+    .floating-badge {
+      position: absolute;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 3;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge-1 {
+      top: -20px;
+      right: -20px;
+      background: rgba(18, 20, 29, 0.9);
+      border: 1px solid var(--border-accent);
+    }
+
+    .badge-2 {
+      bottom: -20px;
+      left: -20px;
+      background: rgba(18, 20, 29, 0.9);
+      border: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       FEATURES / AI-CAPABILITIES SECTION
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      color: var(--accent-indigo);
+    }
+
+    .feature-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Large Feature Layout (2 cols wide) */
+    .feature-card.wide {
+      grid-column: span 2;
+    }
+
+    /* ==========================================================================
+       TUTORS SECTION WITH FILTERING
+       ========================================================================== */
+    .tutors-filter {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--accent-indigo);
+      color: var(--text-main);
+    }
+
+    .tutors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tutor-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .tutor-avatar-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .tutor-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-accent);
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+    }
+
+    .tutor-rating {
+      position: absolute;
+      bottom: -6px;
+      background: rgba(9, 10, 15, 0.9);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #F59E0B;
+    }
+
+    .tutor-name {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tutor-role {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .tutor-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tutor-tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    .tutor-footer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .tutor-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tutor-price span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE COURSE CONSTRUCTOR / PRICING
+       ========================================================================== */
+    .constructor-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: var(--blur);
+    }
+
+    .constructor-group {
+      margin-bottom: 28px;
+    }
+
+    .group-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-card {
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-card:hover, .option-card.active {
+      border-color: var(--accent-indigo);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .option-radio {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-card.active .option-radio {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo);
+    }
+
+    .option-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .calc-summary {
+      background: rgba(9, 10, 15, 0.8);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .summary-total {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .summary-price {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       REVIEWS / TESTIMONIALS
+       ========================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent-indigo);
+    }
+
+    .author-info h5 {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .author-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       CTA SECTION
+       ========================================================================== */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.1) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px auto;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      padding: 60px 0 30px 0;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 6, 10, 0.9);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 12px;
+      max-width: 300px;
+    }
+
+    .footer-column h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-link {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .footer-link:hover {
+      color: var(--text-main);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (BREAKPOINTS <=992px, <=576px)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        text-align: center;
+      }
+
+      .hero-subtitle {
+        margin: 0 auto 36px auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .floating-badge {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card.wide {
+        grid-column: span 1;
+      }
+
+      .tutors-grid, .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .constructor-container {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glow Backgrounds -->
+  <div class="glow-spot glow-1"></div>
+  <div class="glow-spot glow-2"></div>
+  <div class="glow-spot glow-3"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        AETHER <span class="logo-badge">AI 2.0</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#features" class="nav-link">Возможности</a></li>
+          <li><a href="#tutors" class="nav-link">Репетиторы</a></li>
+          <li><a href="#constructor" class="nav-link">Конструктор</a></li>
+          <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#login" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Войти</a>
+        <a href="#constructor" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Начать бесплатно</a>
+        
+        <button class="hamburger" id="hamburgerBtn" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE OVERLAY MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" class="nav-link mobile-close">Возможности</a>
+    <a href="#tutors" class="nav-link mobile-close">Репетиторы</a>
+    <a href="#constructor" class="nav-link mobile-close">Конструктор</a>
+    <a href="#reviews" class="nav-link mobile-close">Отзывы</a>
+    <a href="#login" class="btn btn-secondary" style="width: 200px;">Войти</a>
+    <a href="#constructor" class="btn btn-primary" style="width: 200px;">Начать сейчас</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      
+      <!-- Hero Content Left -->
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          <span>Новое поколение персонального образования</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Обучение с ИИ и <span class="gradient-text-accent">топ-наставниками</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          Персонализированные образовательные треки, интерактивная практика и прямой доступ к лучшим экспертам отрасли.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#tutors" class="btn btn-primary">
+            Подобрать наставника
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#features" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Как это работает
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Успешных сдач экзаменов</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">1,200+</div>
+            <div class="stat-label">Verified Менторов</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4.9/5</div>
+            <div class="stat-label">Средний рейтинг курсов</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Right -->
+      <div class="hero-visual">
+        <div class="glass-card hero-main-card" id="tiltCard">
+          
+          <div class="card-header-ui">
+            <div class="user-profile">
+              <div class="avatar">АВ</div>
+              <div class="user-info">
+                <h4>Алексей Волков</h4>
+                <p>Fullstack & AI Engineering</p>
+              </div>
+            </div>
+            <span class="status-badge">Online Tutor</span>
+          </div>
+
+          <div class="ai-prompt-box">
+            <div class="ai-prompt-title">⚡ ИИ-Ассистент сформировал трек:</div>
+            <div class="ai-prompt-text">
+              "Оптимизированный модуль: Архитектура микросервисов + GSAP Анимации. Прогнозируемый прогресс: +40% к офферу."
+            </div>
+          </div>
+
+          <div class="skill-progress">
+            <div class="progress-item">
+              <div class="progress-info">
+                <span>Frontend Architecture</span>
+                <span style="color: var(--accent-cyan);">92%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-info">
+                <span>System Design & AI Integration</span>
+                <span style="color: var(--accent-purple);">78%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 78%; background: linear-gradient(90deg, var(--accent-purple), var(--accent-indigo));"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Floating Micro-Badges -->
+        <div class="glass-card floating-badge badge-1">
+          <span style="font-size: 1.2rem;">🚀</span>
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700;">+250% Скорость</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Усвоения материала</div>
+          </div>
+        </div>
+
+        <div class="glass-card floating-badge badge-2">
+          <span style="font-size: 1.2rem;">🔥</span>
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700;">Live 1-on-1</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Практика с экспертом</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES / AI ADVANTAGES SECTION -->
+  <section class="section-padding" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Высокие технологии</span>
+        <h2 class="section-title">ИИ-Система <span class="gradient-text-accent">нового поколения</span></h2>
+        <p class="section-description">Мы объединили передовой искусственный интеллект с опытом лучших мировых преподавателей.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card wide">
+          <div>
+            <div class="feature-icon">🧠</div>
+            <h3 class="feature-title">Адаптивный ИИ-Трекер знаний</h3>
+            <p class="feature-desc">Нейросеть анализирует вашу скорость усвоения материала, сильные стороны и пробелы, на лету перестраивая программу обучения для максимального результата.</p>
+          </div>
+          <div style="margin-top: 24px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); font-size: 0.85rem; color: var(--accent-cyan);">
+            ✓ Персональный алгоритм подстраивается после каждого выполненного задания.
+          </div>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div>
+            <div class="feature-icon">🎯</div>
+            <h3 class="feature-title">Умный подбор наставника</h3>
+            <p class="feature-desc">Мгновенный поиск репетитора по психотипу, целям и удобному графику.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div>
+            <div class="feature-icon">⚡</div>
+            <h3 class="feature-title">Интерактивный симулятор кода</h3>
+            <p class="feature-desc">Проверяйте решения прямо в браузере с мгновенными подсказками ИИ.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-card wide">
+          <div>
+            <div class="feature-icon">📊</div>
+            <h3 class="feature-title">Прогностическая аналитика карьеры</h3>
+            <p class="feature-desc">Система оценивает ваш текущий стек навыков и рассчитывает вероятную зарплату и шансы прохождения собеседований в IT-гигантах.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORS CATALOG SECTION -->
+  <section class="section-padding" id="tutors" style="background: rgba(18, 20, 29, 0.3);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Эксперты</span>
+        <h2 class="section-title">Топовые <span class="gradient-text-accent">Репетиторы и Менторы</span></h2>
+        <p class="section-description">Только 3% кандидатов проходят наш строгий отбор и верификацию знаний.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="tutors-filter">
+        <button class="filter-btn active" data-filter="all">Все направления</button>
+        <button class="filter-btn" data-filter="dev">Development & AI</button>
+        <button class="filter-btn" data-filter="design">UI/UX Design</button>
+        <button class="filter-btn" data-filter="math">Data & Math</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="tutors-grid">
+        <!-- Tutor 1 -->
+        <div class="glass-card tutor-card" data-category="dev">
+          <div class="tutor-avatar-wrap">
+            <div class="tutor-avatar">АВ</div>
+            <div class="tutor-rating">★ 4.98</div>
+          </div>
+          <h3 class="tutor-name">Алексей Волков</h3>
+          <p class="tutor-role">Senior AI Engineer @ Ex-Tech</p>
+          <div class="tutor-tags">
+            <span class="tutor-tag">Python</span>
+            <span class="tutor-tag">PyTorch</span>
+            <span class="tutor-tag">LLMs</span>
+          </div>
+          <div class="tutor-footer">
+            <div class="tutor-price">4 500 ₽ <span>/ час</span></div>
+            <a href="#constructor" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem;">Записаться</a>
+          </div>
+        </div>
+
+        <!-- Tutor 2 -->
+        <div class="glass-card tutor-card" data-category="design">
+          <div class="tutor-avatar-wrap">
+            <div class="tutor-avatar" style="color: var(--accent-purple);">ЕК</div>
+            <div class="tutor-rating">★ 5.00</div>
+          </div>
+          <h3 class="tutor-name">Елена Ковалева</h3>
+          <p class="tutor-role">Lead Product Designer</p>
+          <div class="tutor-tags">
+            <span class="tutor-tag">Figma</span>
+            <span class="tutor-tag">Design System</span>
+            <span class="tutor-tag">UX Research</span>
+          </div>
+          <div class="tutor-footer">
+            <div class="tutor-price">3 800 ₽ <span>/ час</span></div>
+            <a href="#constructor" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem;">Записаться</a>
+          </div>
+        </div>
+
+        <!-- Tutor 3 -->
+        <div class="glass-card tutor-card" data-category="math">
+          <div class="tutor-avatar-wrap">
+            <div class="tutor-avatar" style="color: var(--accent-cyan);">ДС</div>
+            <div class="tutor-rating">★ 4.95</div>
+          </div>
+          <h3 class="tutor-name">Дмитрий Соколов</h3>
+          <p class="tutor-role">Data Scientist & Math PhD</p>
+          <div class="tutor-tags">
+            <span class="tutor-tag">Math</span>
+            <span class="tutor-tag">Statistics</span>
+            <span class="tutor-tag">ML Ops</span>
+          </div>
+          <div class="tutor-footer">
+            <div class="tutor-price">5 000 ₽ <span>/ час</span></div>
+            <a href="#constructor" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem;">Записаться</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COURSE CONSTRUCTOR -->
+  <section class="section-padding" id="constructor">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Калькулятор</span>
+        <h2 class="section-title">Сконструируйте <span class="gradient-text-accent">свой план обучения</span></h2>
+        <p class="section-description">Выберите необходимые параметры и получите индивидуальную стоимость под ваш бюджет.</p>
+      </div>
+
+      <div class="constructor-container">
+        <!-- Controls -->
+        <div class="constructor-controls">
+          
+          <div class="constructor-group">
+            <div class="group-title">1. Формат занятий</div>
+            <div class="options-grid" id="formatGroup">
+              <div class="option-card active" data-value="ai" data-price="2900">
+                <div class="option-radio"></div>
+                <div class="option-label">ИИ-Трек + Автопроверка</div>
+              </div>
+              <div class="option-card" data-value="personal" data-price="8900">
+                <div class="option-radio"></div>
+                <div class="option-label">Индивидуально с ментором</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="constructor-group">
+            <div class="group-title">2. Интенсивность (часов в неделю)</div>
+            <div class="options-grid" id="hoursGroup">
+              <div class="option-card active" data-hours="2">
+                <div class="option-radio"></div>
+                <div class="option-label">2 часа / нед</div>
+              </div>
+              <div class="option-card" data-hours="4">
+                <div class="option-radio"></div>
+                <div class="option-label">4 часа / нед</div>
+              </div>
+              <div class="option-card" data-hours="6">
+                <div class="option-radio"></div>
+                <div class="option-label">6 часов / нед</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="constructor-group">
+            <div class="group-title">3. Длительность подписки</div>
+            <div class="options-grid" id="durationGroup">
+              <div class="option-card active" data-discount="1">
+                <div class="option-radio"></div>
+                <div class="option-label">1 месяц</div>
+              </div>
+              <div class="option-card" data-discount="0.85">
+                <div class="option-radio"></div>
+                <div class="option-label">3 месяца (-15%)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Summary -->
+        <div class="calc-summary">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 20px;">Итоговый план</h3>
+            <div class="summary-item">
+              <span>Выбранный формат:</span>
+              <strong id="summaryFormat" style="color: var(--text-main);">ИИ-Трек</strong>
+            </div>
+            <div class="summary-item">
+              <span>Часов в месяц:</span>
+              <strong id="summaryHours" style="color: var(--text-main);">8 ч</strong>
+            </div>
+            <div class="summary-item">
+              <span>Доступ к ИИ-ассистенту:</span>
+              <strong style="color: var(--accent-cyan);">24/7 Безлимит</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="summary-total">
+              <span>Стоимость в месяц:</span>
+              <div class="summary-price" id="calcPrice">2 900 ₽</div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;">Оформить подписку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="section-padding" id="reviews" style="background: rgba(18, 20, 29, 0.2);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Истории успеха</span>
+        <h2 class="section-title">Что говорят <span class="gradient-text-accent">наши студенты</span></h2>
+        <p class="section-description">Реальные отзывы людей, изменивших свою карьеру вместе с AETHER.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="glass-card review-card">
+          <p class="review-text">«Благодаря ИИ-анализу моих кода и индивидуальным занятиям с Алексеем, я смог подготовиться к собеседованию в Яндекс всего за 2 месяца!»</p>
+          <div class="review-author">
+            <div class="author-avatar">МА</div>
+            <div class="author-info">
+              <h5>Михаил Артемьев</h5>
+              <p>Middle Frontend Engineer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card review-card">
+          <p class="review-text">«Платформа полностью изменила моё представление об онлайн-обучении. Нейросеть моментально подсвечивает ошибки в домашних работах.»</p>
+          <div class="review-author">
+            <div class="author-avatar" style="color: var(--accent-purple);">СО</div>
+            <div class="author-info">
+              <h5>София Орлова</h5>
+              <p>UI/UX Specialist</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card review-card">
+          <p class="review-text">«Очень удобный калькулятор курсов и адекватные цены за столь высокий уровень менторов. Рекомендую всем коллегам!»</p>
+          <div class="review-author">
+            <div class="author-avatar" style="color: var(--accent-cyan);">ИР</div>
+            <div class="author-info">
+              <h5>Игорь Рыбаков</h5>
+              <p>Data Analyst</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="cta-title">Готовы совершить <span class="gradient-text-accent">прорыв в карьере?</span></h2>
+        <p class="cta-desc">Зарегистрируйтесь сегодня и получите 7 дней бесплатного доступа к ИИ-ассистенту и 1 пробное занятие с ментором.</p>
+        <a href="#constructor" class="btn btn-primary" style="padding: 16px 36px; font-size: 1rem;">Начать 7 дней бесплатно</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            AETHER <span class="logo-badge">AI 2.0</span>
+          </a>
+          <p>Премиальная платформа обучения нового поколения с интеграцией искусственного интеллекта.</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Навигация</h4>
+          <div class="footer-links">
+            <a href="#features" class="footer-link">Возможности</a>
+            <a href="#tutors" class="footer-link">Репетиторы</a>
+            <a href="#constructor" class="footer-link">Конструктор</a>
+            <a href="#reviews" class="footer-link">Отзывы</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Программы</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">AI & Machine Learning</a>
+            <a href="#" class="footer-link">Fullstack Разработка</a>
+            <a href="#" class="footer-link">Product & UI/UX Design</a>
+            <a href="#" class="footer-link">Data Science</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Контакты</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">support@aether.ai</a>
+            <a href="#" class="footer-link">Telegram: @aether_edu</a>
+            <a href="#" class="footer-link">Москва, Сити, Башня Федерация</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 AETHER EdTech Platform. Все права защищены.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#" class="footer-link">Конфиденциальность</a>
+          <a href="#" class="footer-link">Оферта</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT & GSAP ANIMATIONS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Register ScrollTrigger Plugin
+      gsap.registerPlugin(ScrollTrigger);
+
+      // --- Header Scroll Effect ---
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // --- Mobile Menu Toggle ---
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileCloses = document.querySelectorAll('.mobile-close');
+
+      if (hamburgerBtn && mobileMenu) {
+        hamburgerBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('active');
+        });
+
+        mobileCloses.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+          });
+        });
+      }
+
+      // --- GSAP Hero Entry Animations ---
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1 } });
+
+      heroTl
+        .from('.header', { y: -50, opacity: 0, duration: 0.8 })
+        .from('.hero-tag', { y: 20, opacity: 0 }, '-=0.4')
+        .from('.hero-title', { y: 30, opacity: 0 }, '-=0.6')
+        .from('.hero-subtitle', { y: 30, opacity: 0 }, '-=0.6')
+        .from('.hero-buttons', { y: 20, opacity: 0 }, '-=0.6')
+        .from('.hero-stats', { y: 20, opacity: 0 }, '-=0.6')
+        .from('.hero-visual', { scale: 0.9, opacity: 0, duration: 1.2 }, '-=1');
+
+      // Floating Badges Micro-Animation
+      gsap.to('.badge-1', { y: -10, duration: 2.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.to('.badge-2', { y: 10, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+      // 3D Tilt Effect for Hero Card
+      const tiltCard = document.getElementById('tiltCard');
+      const heroVisual = document.querySelector('.hero-visual');
+
+      if (tiltCard && heroVisual) {
+        heroVisual.addEventListener('mousemove', (e) => {
+          const rect = heroVisual.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+
+          gsap.to(tiltCard, {
+            rotateY: x * 0.04,
+            rotateX: -y * 0.04,
+            duration: 0.5,
+            ease: 'power1.out'
+          });
+        });
+
+        heroVisual.addEventListener('mouseleave', () => {
+          gsap.to(tiltCard, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'power2.out' });
+        });
+      }
+
+      // --- ScrollTrigger Animations for Sections ---
+      // Features Stagger
+      gsap.from('.feature-card', {
+        scrollTrigger: {
+          trigger: '#features',
+          start: 'top 80%',
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power2.out'
+      });
+
+      // Tutors Stagger
+      gsap.from('.tutor-card', {
+        scrollTrigger: {
+          trigger: '#tutors',
+          start: 'top 80%',
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power2.out'
+      });
+
+      // Reviews Stagger
+      gsap.from('.review-card', {
+        scrollTrigger: {
+          trigger: '#reviews',
+          start: 'top 80%',
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power2.out'
+      });
+
+      // --- Tutors Category Filtering ---
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const tutorCards = document.querySelectorAll('.tutor-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filterValue = btn.getAttribute('data-filter');
+
+          tutorCards.forEach(card => {
+            if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+              gsap.to(card, { opacity: 1, scale: 1, duration: 0.4, display: 'flex' });
+            } else {
+              gsap.to(card, { opacity: 0, scale: 0.95, duration: 0.3, display: 'none' });
+            }
+          });
+        });
+      });
+
+      // --- Interactive Course Calculator Logic ---
+      let basePrice = 2900;
+      let hoursPerWeek = 2;
+      let discountFactor = 1;
+
+      const formatCards = document.querySelectorAll('#formatGroup .option-card');
+      const hoursCards = document.querySelectorAll('#hoursGroup .option-card');
+      const durationCards = document.querySelectorAll('#durationGroup .option-card');
+
+      const calcPriceEl = document.getElementById('calcPrice');
+      const summaryFormatEl = document.getElementById('summaryFormat');
+      const summaryHoursEl = document.getElementById('summaryHours');
+
+      function updateCalculator() {
+        const monthlyHours = hoursPerWeek * 4;
+        const totalPrice = Math.round((basePrice * (hoursPerWeek / 2)) * discountFactor);
+        
+        calcPriceEl.textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+        summaryHoursEl.textContent = monthlyHours + ' ч';
+      }
+
+      formatCards.forEach(card => {
+        card.addEventListener('click', () => {
+          formatCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          basePrice = parseInt(card.getAttribute('data-price'));
+          summaryFormatEl.textContent = card.querySelector('.option-label').textContent.split('+')[0].trim();
+          updateCalculator();
+        });
+      });
+
+      hoursCards.forEach(card => {
+        card.addEventListener('click', () => {
+          hoursCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          hoursPerWeek = parseInt(card.getAttribute('data-hours'));
+          updateCalculator();
+        });
+      });
+
+      durationCards.forEach(card => {
+        card.addEventListener('click', () => {
+          durationCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          discountFactor = parseFloat(card.getAttribute('data-discount'));
+          updateCalculator();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html successfully created.")
